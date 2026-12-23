@@ -11,6 +11,9 @@ function exact_inf_boltzmann(weights::AbstractMatrix,
     num_states = 2^num_neurons
     states = zeros(Int, num_neurons, num_states)
 
+    if signed == false
+        println("WARNING I HAVE NOT TESTED THE UNSIGNED VERSION, PROCEED WITH CAUTION")
+    end
     # Generate all possible binary states
     for s in 0:num_states-1
         for i in 1:num_neurons
